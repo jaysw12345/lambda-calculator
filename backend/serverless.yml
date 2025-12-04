@@ -1,0 +1,24 @@
+# Serverless Framework configuration
+# This is how you would deploy this to AWS Lambda in production
+
+service: calculator-api
+
+provider:
+  name: aws
+  runtime: python3.10
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+
+functions:
+  calculate:
+    handler: handler.lambda_handler
+    events:
+      - http:
+          path: /api/calculate
+          method: post
+          cors: true
+
+# Note: To deploy to AWS, you would run:
+# npm install -g serverless
+# serverless deploy
+

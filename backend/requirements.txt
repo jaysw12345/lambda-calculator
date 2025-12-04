@@ -1,0 +1,7 @@
+# Core dependencies for the Lambda function
+# (none needed - uses only Python stdlib)
+
+# Local development dependencies
+flask==3.0.0
+flask-cors==4.0.0
+
